@@ -1,6 +1,23 @@
-<p align="center"><img src="icon.png" width="112" alt="YoloChrono"></p>
+<p align="center"><img src="docs/icon.webp" width="120" alt="YoloChrono"></p>
+
 <h1 align="center">YoloChrono</h1>
-<p align="center">Будильник, часы, таймер и секундомер для Android в стиле Material You. Форк <a href="https://github.com/vicolo-dev/chrono">Chrono</a>.</p>
+
+<p align="center">Будильник, который считает циклы сна.<br>Часы, таймер и секундомер без доступа в интернет</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Android-6%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Android: 6+">
+  <a href="https://github.com/vicolo-dev/chrono"><img src="https://img.shields.io/badge/%D0%BE%D1%81%D0%BD%D0%BE%D0%B2%D0%B0-Chrono-6750A4?style=for-the-badge" alt="основа: Chrono"></a>
+  <img src="https://img.shields.io/badge/%D0%BB%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F-GPL--3.0-4F378B?style=for-the-badge" alt="лицензия: GPL-3.0">
+</p>
+
+<p align="center"><a href="https://yolo.pyfold.org"><b>Скачать APK</b></a></p>
+
+<p align="center">
+  <img src="docs/screens/alarms.webp" width="24%" alt="Будильники">
+  <img src="docs/screens/clock.webp" width="24%" alt="Часы">
+  <img src="docs/screens/timer.webp" width="24%" alt="Таймер">
+  <img src="docs/screens/light.webp" width="24%" alt="Светлая тема">
+</p>
 
 ## Что нового по сравнению с Chrono
 
