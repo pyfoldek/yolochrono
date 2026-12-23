@@ -143,6 +143,7 @@ SettingGroup generalSettingsSchema = SettingGroup(
             saveTextFile("time_format_string", timeFormat);
             setDigitalClockWidgetData(context);
           },
+          defaultValue: 2,
         ),
         SelectSetting<Weekday>(
           "First Day of Week",

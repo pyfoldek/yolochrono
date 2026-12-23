@@ -59,7 +59,6 @@ const allDependencies = <Package>[
   _flutter_oss_licenses,
   _flutter_show_when_locked,
   _flutter_slidable,
-  _flutter_system_ringtones,
   _fuzzywuzzy,
   _get,
   _get_storage,
@@ -158,7 +157,6 @@ const dependencies = <Package>[
   _flutter_oss_licenses,
   _flutter_show_when_locked,
   _flutter_slidable,
-  _flutter_system_ringtones,
   _fuzzywuzzy,
   _get_storage,
   _great_list_view,
@@ -4530,40 +4528,6 @@ SOFTWARE.''',
     isMarkdown: false,
     isSdk: false,
     dependencies: [PackageRef('flutter')]
-  );
-
-/// flutter_system_ringtones 0.0.6
-const _flutter_system_ringtones = Package(
-    name: 'flutter_system_ringtones',
-    description: "An Android & iOS (WIP) plugin to retrieve a list of system ringtones using native API's",
-    homepage: 'https://pub.dev/packages/flutter_system_ringtones',
-    repository: 'https://github.com/imedboumalek/flutter_system_ringtones',
-    authors: [],
-    version: '0.0.6',
-    license: '''MIT License
-
-Copyright (c) 2022 Imed Boumalek
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.''',
-    isMarkdown: false,
-    isSdk: false,
-    dependencies: [PackageRef('equatable'), PackageRef('flutter'), PackageRef('plugin_platform_interface')]
   );
 
 /// fuzzywuzzy 1.1.6

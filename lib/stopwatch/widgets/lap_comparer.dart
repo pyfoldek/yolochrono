@@ -22,27 +22,28 @@ class LapComparer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Stack(
+      alignment: Alignment.center,
       children: [
         LinearProgressBar(
-          minHeight: 16,
+          minHeight: 32,
           value: _stopwatch.currentLapTime.inMilliseconds /
               (comparisonLap?.lapTime.inMilliseconds ?? double.infinity),
           backgroundColor:
-              Theme.of(context).colorScheme.onBackground.withOpacity(0.25),
-          color: color,
+              Theme.of(context).colorScheme.surface,
+          color: color.withOpacity(0.35),
         ),
         Padding(
-          padding: const EdgeInsets.only(top: 0.0, left: 8.0, right: 8.0),
+          padding: const EdgeInsets.symmetric(horizontal: 14),
           child: Row(
             children: [
               Text(label,
-                  style: const TextStyle(fontSize: 10.0, color: Colors.white)),
+                  style: Theme.of(context).textTheme.labelMedium),
               const Spacer(),
               Text(
                   comparisonLap != null
                       ? '${showLapNumber ? "Lap ${comparisonLap?.number}: " : ""}${comparisonLap?.lapTime.toTimeString(showMilliseconds: true)}'
                       : '',
-                  style: const TextStyle(fontSize: 10.0, color: Colors.white)),
+                  style: Theme.of(context).textTheme.labelMedium),
             ],
           ),
         ),

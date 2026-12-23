@@ -476,14 +476,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "3.1.0"
-  flutter_system_ringtones:
-    dependency: "direct main"
-    description:
-      name: flutter_system_ringtones
-      sha256: "0b9a1662b101ff99bd99ca65995828547558f1a572b5fdd175a2be6acfd759e0"
-      url: "https://pub.dev"
-    source: hosted
-    version: "0.0.6"
   flutter_test:
     dependency: "direct dev"
     description: flutter

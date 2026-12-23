@@ -1,4 +1,5 @@
 import 'package:clock_app/common/types/time.dart';
+import 'package:clock_app/common/utils/time_format.dart';
 import 'package:clock_app/common/widgets/card_container.dart';
 import 'package:clock_app/common/widgets/clock_ticker.dart';
 import 'package:clock_app/common/widgets/icon_tile.dart';
@@ -107,7 +108,8 @@ class _SleepScreenState extends State<SleepScreen> {
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 12),
           child: Text(
-            _wakeTime.format(context),
+            formatTime(
+                context, DateTime(2000, 1, 1, _wakeTime.hour, _wakeTime.minute)),
             textAlign: TextAlign.center,
             style: theme.textTheme.displayLarge
                 ?.copyWith(color: colorScheme.onPrimaryContainer),
@@ -152,7 +154,7 @@ class _SleepScreenState extends State<SleepScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    TimeOfDay.fromDateTime(shown).format(context),
+                    formatTime(context, shown),
                     style: theme.textTheme.displayMedium,
                   ),
                   Text(

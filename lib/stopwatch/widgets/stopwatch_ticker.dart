@@ -25,6 +25,18 @@ class _StopwatchTickerState extends State<StopwatchTicker> {
   late Setting _showAverageLapBarSetting;
   late Ticker ticker;
 
+  /// Draws every frame only while the stopwatch is running.
+  void _syncTicker() {
+    if (widget.stopwatch.isRunning == ticker.isActive) return;
+    widget.stopwatch.isRunning ? ticker.start() : ticker.stop();
+  }
+
+  @override
+  void didUpdateWidget(StopwatchTicker oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    _syncTicker();
+  }
+
   void update(dynamic value) {
     setState(() {});
   }
@@ -37,7 +49,7 @@ class _StopwatchTickerState extends State<StopwatchTicker> {
   void initState() {
     super.initState();
     ticker = Ticker(tick);
-    ticker.start();
+    _syncTicker();
 
     _showMillisecondsSetting = appSettings
         .getGroup("Stopwatch")
@@ -80,23 +92,38 @@ class _StopwatchTickerState extends State<StopwatchTicker> {
     ThemeData theme = Theme.of(context);
     // ColorScheme colorScheme = theme.colorScheme;
     TextTheme textTheme = theme.textTheme;
+    // There is nothing to compare with until the first lap is finished.
+    final bool hasLaps = widget.stopwatch.finishedLaps.isNotEmpty;
 
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 20.0),
+      padding: const EdgeInsets.symmetric(horizontal: 16.0),
       child: SizedBox(
         width: double.infinity,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              TimeDuration.fromMilliseconds(
-                      widget.stopwatch.elapsedMilliseconds)
-                  .toTimeString(
-                      showMilliseconds: _showMillisecondsSetting.value),
-              style: textTheme.displayLarge?.copyWith(fontSize: 48),
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 16),
+              child: SizedBox(
+                width: double.infinity,
+                height: 96,
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    TimeDuration.fromMilliseconds(
+                            widget.stopwatch.elapsedMilliseconds)
+                        .toTimeString(
+                            showMilliseconds: _showMillisecondsSetting.value),
+                    style: textTheme.displayLarge?.copyWith(
+                      fontSize: 80,
+                      fontFeatures: const [FontFeature.tabularFigures()],
+                    ),
+                  ),
+                ),
+              ),
             ),
-            if (_showPreviousLapBarSetting.value) ...[
-              const SizedBox(height: 8),
+            if (hasLaps && _showPreviousLapBarSetting.value) ...[
+              const SizedBox(height: 4),
               LapComparer(
                 stopwatch: widget.stopwatch,
                 comparisonLap: widget.stopwatch.previousLap,
@@ -104,7 +131,7 @@ class _StopwatchTickerState extends State<StopwatchTicker> {
                 color: Colors.blue,
               ),
             ],
-            if (_showFastestLapBarSetting.value) ...[
+            if (hasLaps && _showFastestLapBarSetting.value) ...[
               const SizedBox(height: 4),
               LapComparer(
                 stopwatch: widget.stopwatch,
@@ -113,7 +140,7 @@ class _StopwatchTickerState extends State<StopwatchTicker> {
                 color: Colors.red,
               ),
             ],
-            if (_showSlowestLapBarSetting.value) ...[
+            if (hasLaps && _showSlowestLapBarSetting.value) ...[
               const SizedBox(height: 4),
               LapComparer(
                 stopwatch: widget.stopwatch,
@@ -122,7 +149,7 @@ class _StopwatchTickerState extends State<StopwatchTicker> {
                 color: Colors.orange,
               ),
             ],
-            if (_showAverageLapBarSetting.value) ...[
+            if (hasLaps && _showAverageLapBarSetting.value) ...[
               const SizedBox(height: 4),
               LapComparer(
                 stopwatch: widget.stopwatch,

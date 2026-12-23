@@ -6,6 +6,7 @@ import 'package:android_alarm_manager_plus/android_alarm_manager_plus.dart';
 import 'package:clock_app/alarm/logic/update_alarms.dart';
 import 'package:clock_app/app.dart';
 import 'package:clock_app/audio/logic/audio_session.dart';
+import 'package:clock_app/audio/logic/ringtones.dart';
 import 'package:clock_app/audio/types/ringtone_player.dart';
 import 'package:clock_app/common/data/paths.dart';
 import 'package:clock_app/navigation/types/app_visibility.dart';
@@ -61,4 +62,5 @@ void main() async {
   runApp(const App());
 
   registerHeadlessBackgroundService();
+  addMissingSystemRingtones();
 }

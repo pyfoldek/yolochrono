@@ -6,16 +6,45 @@ import 'package:clock_app/common/types/file_item.dart';
 import 'package:clock_app/common/utils/list_storage.dart';
 import 'package:clock_app/developer/logic/logger.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_system_ringtones/flutter_system_ringtones.dart';
 import 'package:mime/mime.dart';
 import 'package:path/path.dart';
 
+const _ringtonesChannel = MethodChannel('yolochrono/ringtones');
+
+/// Alarm sounds of the phone. Empty in background isolates, and while the
+/// system is still scanning its media.
+Future<List<FileItem>> _querySystemRingtones() async {
+  try {
+    final sounds = await _ringtonesChannel
+            .invokeListMethod<Map<Object?, Object?>>('getAlarmSounds') ??
+        [];
+    return sounds
+        .map((sound) => FileItem(sound['title'] as String,
+            sound['uri'] as String, FileItemType.audio,
+            isDeletable: false))
+        .toList();
+  } on PlatformException catch (e) {
+    logger.e("Could not read system ringtones: ${e.message}");
+  } on MissingPluginException {
+    // No activity, as in tests and background isolates.
+  }
+  return [];
+}
+
+/// Adds the system sounds if they could not be read on the first launch.
+Future<void> addMissingSystemRingtones() async {
+  bool isSystem(FileItem item) => item.uri.startsWith('content://');
+
+  if ((await loadList<FileItem>("ringtones")).any(isSystem)) return;
+  final system = await _querySystemRingtones();
+  if (system.isEmpty) return;
+  // Read again: the list may have changed while the system was answering.
+  final saved = await loadList<FileItem>("ringtones");
+  await saveList<FileItem>("ringtones", [...saved, ...system]);
+}
+
 Future<List<FileItem>> getSystemRingtones() async {
-  final ringtones = (await FlutterSystemRingtones.getAlarmSounds())
-      .map((ringtone) => FileItem(
-          ringtone.title, ringtone.uri, FileItemType.audio,
-          isDeletable: false))
-      .toList();
+  final ringtones = await _querySystemRingtones();
 
   // If no ringtones are found, add a default one
   if (ringtones.isEmpty) {

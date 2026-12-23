@@ -1,5 +1,6 @@
 import 'package:clock_app/alarm/types/alarm.dart';
 import 'package:clock_app/alarm/utils/next_alarm.dart';
+import 'package:clock_app/common/utils/time_format.dart';
 import 'package:clock_app/common/widgets/clock_ticker.dart';
 import 'package:clock_app/system/logic/window_control.dart';
 import 'package:flutter/material.dart';
@@ -93,7 +94,7 @@ class _NightClockScreenState extends State<NightClockScreen> {
                       children: [
                         FittedBox(
                           child: Text(
-                            TimeOfDay.fromDateTime(now).format(context),
+                            formatTime(context, now),
                             style: theme.textTheme.displayLarge
                                 ?.copyWith(fontSize: 160, color: color),
                           ),
@@ -104,7 +105,7 @@ class _NightClockScreenState extends State<NightClockScreen> {
                             children: [
                               Icon(Icons.alarm_rounded, size: 20, color: color),
                               const SizedBox(width: 8),
-                              Text(TimeOfDay.fromDateTime(next).format(context),
+                              Text(formatTime(context, next),
                                   style: theme.textTheme.labelLarge
                                       ?.copyWith(color: color)),
                             ],

@@ -1,3 +1,4 @@
+import 'package:clock_app/settings/types/listener_manager.dart';
 import 'package:clock_app/sleep/screens/sleep_screen.dart';
 import 'package:clock_app/alarm/widgets/alarm_header.dart';
 import 'package:clock_app/alarm/data/alarm_list_filters.dart';
@@ -67,7 +68,7 @@ class _AlarmScreenState extends State<AlarmScreen> {
     _showNextAlarm.addListener(update);
     _showSort.addListener(update);
 
-    // ListenerManager.addOnChangeListener("alarms", update);
+    ListenerManager.addOnChangeListener("alarms", _updateNextAlarm);
 
     nextAlarm = getNextAlarm();
 
@@ -86,8 +87,14 @@ class _AlarmScreenState extends State<AlarmScreen> {
     _showFilters.removeListener(update);
     _showSort.removeListener(update);
     _showNextAlarm.removeListener(update);
-    // ListenerManager.removeOnChangeListener("alarms", update);
+    ListenerManager.removeOnChangeListener("alarms", _updateNextAlarm);
     super.dispose();
+  }
+
+  /// Alarms also change outside of this list: when one rings, or when another
+  /// app adds one.
+  void _updateNextAlarm() {
+    if (mounted) setState(() => nextAlarm = getNextAlarm());
   }
 
   Future<Alarm?> _openCustomizeAlarmScreen(

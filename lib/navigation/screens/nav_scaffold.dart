@@ -1,3 +1,5 @@
+import 'package:clock_app/common/utils/time_format.dart';
+import 'package:clock_app/common/utils/list_storage.dart';
 import 'dart:async';
 import 'dart:isolate';
 
@@ -171,6 +173,14 @@ class _NavScaffoldState extends State<NavScaffold> {
     _selectedTabIndex = widget.initialTabIndex;
 
     _updateForegroundNotification(showForegroundSetting.value);
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // Notifications are built without a context, so they read it from a file.
+    saveTextFile("time_format_string",
+        getTimeFormatString(context, getAppTimeFormat()));
   }
 
   @override
