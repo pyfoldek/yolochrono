@@ -1,3 +1,4 @@
+import 'package:clock_app/developer/logic/log_policy.dart';
 import 'dart:io';
 
 import 'package:clock_app/app.dart';
@@ -22,7 +23,7 @@ class FileLoggerOutput extends LogOutput {
     };
 
     if (!Platform.environment.containsKey('FLUTTER_TEST')) {
-      _writeLog(message, event.level);
+      if (keepLogs) _writeLog(message, event.level);
 
       if (event.level.value >= Level.error.value &&
           App.navigatorKey.currentContext != null) {

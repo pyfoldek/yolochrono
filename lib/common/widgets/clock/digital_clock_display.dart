@@ -11,6 +11,7 @@ class DigitalClockDisplay extends StatefulWidget {
     super.key,
     this.scale = 1,
     this.color,
+    this.weight = 700,
     this.shouldShowTime = true,
     this.shouldShowDate = false,
     this.shouldShowSeconds = false,
@@ -22,6 +23,9 @@ class DigitalClockDisplay extends StatefulWidget {
   final double scale;
   final bool shouldShowDate;
   final Color? color;
+
+  /// Weight of the digits, from 300 to 900.
+  final double weight;
   final DateTime dateTime;
   final bool shouldShowSeconds;
   final ElementAlignment horizontalAlignment;
@@ -92,6 +96,7 @@ class _DigitalClockDisplayState extends State<DigitalClockDisplay> {
                   fontSize: 72 * widget.scale,
                   height: widget.shouldShowDate ? 0.75 : null,
                   color: widget.color,
+                  weight: widget.weight,
                   dateTime: widget.dateTime,
                 ),
                 SizedBox(width: 4 * widget.scale),
@@ -105,6 +110,7 @@ class _DigitalClockDisplayState extends State<DigitalClockDisplay> {
                         fontSize: 36 * widget.scale,
                         height: 1,
                         color: widget.color,
+                        weight: widget.weight,
                         dateTime: widget.dateTime,
                       ),
                     Row(
@@ -116,6 +122,7 @@ class _DigitalClockDisplayState extends State<DigitalClockDisplay> {
                                     widget.scale,
                                 height: 1,
                                 color: widget.color,
+                                weight: widget.weight,
                                 dateTime: widget.dateTime,
                               ),
                               if (widget.shouldShowSeconds)

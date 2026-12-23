@@ -60,17 +60,23 @@ class ThemeSettingExtension extends ThemeExtension<ThemeSettingExtension> {
   final bool useMaterialYou;
   final bool useMaterialStyle;
 
+  /// Space around each card. Two neighbouring cards are twice this far apart.
+  final double gap;
+
   const ThemeSettingExtension({
+    this.gap = 4,
     this.useMaterialYou = false,
     this.useMaterialStyle = false,
   });
 
   @override
   ThemeExtension<ThemeSettingExtension> copyWith({
+    double? gap,
     bool? useMaterialYou,
     bool? useMaterialStyle,
   }) {
     return ThemeSettingExtension(
+        gap: gap ?? this.gap,
         useMaterialYou: useMaterialYou ?? this.useMaterialYou,
         useMaterialStyle: useMaterialStyle ?? this.useMaterialStyle);
   }
@@ -81,6 +87,7 @@ class ThemeSettingExtension extends ThemeExtension<ThemeSettingExtension> {
     if (other is! ThemeSettingExtension) return this;
 
     return ThemeSettingExtension(
+      gap: lerpDouble(gap, other.gap, t)!,
       useMaterialYou: t < 0.5 ? useMaterialYou : other.useMaterialYou,
       useMaterialStyle: t < 0.5 ? useMaterialStyle : other.useMaterialStyle,
     );

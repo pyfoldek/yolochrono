@@ -1,3 +1,4 @@
+import 'package:clock_app/notifications/logic/private_label.dart';
 import 'dart:developer';
 import 'dart:isolate';
 import 'dart:ui';
@@ -159,7 +160,8 @@ void triggerAlarm(int scheduleId, Json params) async {
   });
 
   String timeFormatString = await loadTextFile("time_format_string");
-  String title = alarm.label.isEmpty ? "Alarm Ringing..." : alarm.label;
+  final String label = getNotificationLabel(alarm.label);
+  String title = label.isEmpty ? "Alarm Ringing..." : label;
 
   showAlarmNotification(
     type: ScheduledNotificationType.alarm,

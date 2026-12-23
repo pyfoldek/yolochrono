@@ -9,9 +9,7 @@ import 'package:clock_app/settings/widgets/setting_action_card.dart';
 import 'package:clock_app/settings/widgets/setting_page_link_card.dart';
 import 'package:clock_app/system/data/app_info.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
-import 'package:url_launcher/url_launcher_string.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class AboutScreen extends StatelessWidget {
@@ -32,6 +30,14 @@ class AboutScreen extends StatelessWidget {
           child: Column(
             children: [
               const AboutInfo(),
+              SettingActionCard(
+                setting: SettingAction(
+                    "Original Project",
+                    (context) => AppLocalizations.of(context)!.originalProject,
+                    (context) => launchUrl(
+                        Uri.parse("https://github.com/vicolo-dev/chrono")),
+                    getDescription: (context) => "github.com/vicolo-dev/chrono"),
+              ),
               SettingActionCard(
                 setting: SettingAction(
                     "Donate",
@@ -105,7 +111,7 @@ class AboutInfo extends StatelessWidget {
                 ),
                 const SizedBox(width: 16.0),
                 Text(
-                  packageInfo?.appName ?? 'Chrono',
+                  packageInfo?.appName ?? 'YoloChrono',
                   style: textTheme.titleMedium?.copyWith(
                     color: colorScheme.onSurface,
                   ),
@@ -163,7 +169,7 @@ class AboutInfo extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      packageInfo?.packageName ?? 'com.vicolo.chrono',
+                      packageInfo?.packageName ?? 'org.pyfold.yolochrono',
                       style: textTheme.bodyMedium?.copyWith(
                         color: colorScheme.onBackground.withOpacity(0.6),
                       ),
@@ -176,7 +182,7 @@ class AboutInfo extends StatelessWidget {
             InkWell(
               onTap: () async {
                 await launchUrl(Uri.parse(
-                    "https://github.com/vicolo-dev/chrono/blob/master/LICENSE"));
+                    "https://github.com/pyfoldek/yolochrono/blob/main/LICENSE"));
               },
               child: Row(
                 children: [
@@ -211,57 +217,8 @@ class AboutInfo extends StatelessWidget {
             const SizedBox(height: 8.0),
             InkWell(
               onTap: () async {
-                String mailUrl = 'mailto:ahsansarwar.as45@gmail.com';
-                try {
-                  await launchUrlString(mailUrl);
-                } catch (e) {
-                  Clipboard.setData(
-                      const ClipboardData(text: "ahsansarwar.as45@gmail.com"));
-                  if (context.mounted) {
-                    ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-                        content: Text("Email copied to clipboard")));
-                  }
-                }
-              },
-              child: Row(
-                children: [
-                  SizedBox(
-                    width: 48,
-                    child: Icon(
-                      Icons.mail_outline_rounded,
-                      color: colorScheme.onSurface,
-                    ),
-                  ),
-                  const SizedBox(width: 16.0),
-                  Flexible(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          AppLocalizations.of(context)!.emailLabel,
-                          style: textTheme.bodyMedium?.copyWith(
-                            color: colorScheme.onSurface,
-                          ),
-                        ),
-                        Text(
-                          "ahsansarwar.as45@gmail.com",
-                          overflow: TextOverflow.ellipsis,
-                          maxLines: 3,
-                          style: textTheme.bodyMedium?.copyWith(
-                            color: colorScheme.onBackground.withOpacity(0.6),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 8.0),
-            InkWell(
-              onTap: () async {
                 await launchUrl(
-                    Uri.parse("https://github.com/vicolo-dev/chrono"));
+                    Uri.parse("https://github.com/pyfoldek/yolochrono"));
               },
               child: Row(
                 children: [

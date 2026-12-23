@@ -1,3 +1,4 @@
+import 'package:clock_app/notifications/logic/private_label.dart';
 import 'dart:convert';
 
 import 'package:awesome_notifications/awesome_notifications.dart';
@@ -17,6 +18,7 @@ Future<void> cancelAlarmReminderNotification(int id) async {
 Future<void> createAlarmReminderNotification(
     int id, String label, DateTime time, bool tasksRequired) async {
   await cancelAlarmReminderNotification(id);
+  label = getNotificationLabel(label);
   bool shouldShow = appSettings
       .getGroup("Alarm")
       .getGroup("Notifications")
@@ -85,13 +87,14 @@ Future<void> createSnoozeNotification(int id, DateTime time) async {
 
   Alarm? alarm = getAlarmById(id);
   if (alarm == null) return;
+  final String label = getNotificationLabel(alarm.label);
   bool tasksRequired = alarm.tasks.isNotEmpty;
 
   await AwesomeNotifications().createNotification(
     content: NotificationContent(
       id: id,
       channelKey: reminderNotificationChannelKey,
-      title: "Snoozed alarm${alarm.label.isEmpty ? "" : ": ${alarm.label}"}",
+      title: "Snoozed alarm${label.isEmpty ? "" : ": $label"}",
       body: time.toTimeOfDay().formatToString(timeFormatString),
       // wakeUpScreen: true,
       category: NotificationCategory.Reminder,

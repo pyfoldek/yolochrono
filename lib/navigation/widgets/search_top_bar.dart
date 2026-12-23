@@ -1,3 +1,4 @@
+import 'package:clock_app/common/widgets/icon_tile.dart';
 import 'package:clock_app/navigation/widgets/app_top_bar.dart';
 import 'package:clock_app/settings/data/settings_schema.dart';
 import 'package:clock_app/settings/types/setting_item.dart';
@@ -20,7 +21,7 @@ class SearchParams<T> {
 
 class SearchTopBar<T> extends StatefulWidget implements PreferredSizeWidget {
   @override
-  Size get preferredSize => const Size(0, 56);
+  Size get preferredSize => const Size(0, 68);
 
   const SearchTopBar({super.key, this.title, this.actions, this.searchParams});
 
@@ -71,7 +72,6 @@ class _SearchTopBarState<T> extends State<SearchTopBar<T>> {
   Widget build(BuildContext context) {
     ThemeData theme = Theme.of(context);
     TextTheme textTheme = theme.textTheme;
-    ColorScheme colorScheme = theme.colorScheme;
     AppLocalizations localizations = AppLocalizations.of(context)!;
 
     if (_searching) {
@@ -113,16 +113,14 @@ class _SearchTopBarState<T> extends State<SearchTopBar<T>> {
         actions: [
           ...?widget.actions,
           if (widget.searchParams != null)
-            IconButton(
+            RoundIconButton(
               onPressed: () {
                 setState(() {
                   _searching = true;
                 });
               },
-              icon: Icon(
-                Icons.search,
-                color: colorScheme.onBackground,
-              ),
+              label: MaterialLocalizations.of(context).searchFieldLabel,
+              icon: Icons.search_rounded,
             )
         ],
       );

@@ -1,3 +1,4 @@
+import 'package:clock_app/common/widgets/icon_tile.dart';
 import 'package:clock_app/common/widgets/card_container.dart';
 import 'package:clock_app/settings/logic/get_setting_widget.dart';
 import 'package:clock_app/settings/screens/settings_group_screen.dart';
@@ -18,7 +19,11 @@ class SettingGroupCard extends StatefulWidget {
     this.checkDependentEnableConditions,
     this.onSettingChanged,
     this.isAppSettings = true,
+    this.asRow = false,
   });
+
+  /// Shows a single row that opens the group, for use inside another card.
+  final bool asRow;
 
   @override
   State<SettingGroupCard> createState() => _SettingGroupCardState();
@@ -80,15 +85,13 @@ class _SettingGroupCardState extends State<SettingGroupCard> {
     );
 
     String description = widget.settingGroup.displayDescription(context);
-    CardContainer cardView = CardContainer(
-      onTap: openSettingGroupScreen,
-      child: Padding(
-        padding: const EdgeInsets.all(16.0),
+    Widget row = Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 11),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             if (widget.settingGroup.icon != null)
-              Icon(widget.settingGroup.icon, color: colorScheme.onBackground),
+              IconTile(widget.settingGroup.icon!),
             if (widget.settingGroup.icon != null) const SizedBox(width: 16),
             Expanded(
               child: Column(
@@ -99,7 +102,7 @@ class _SettingGroupCardState extends State<SettingGroupCard> {
                     style: textTheme.displaySmall,
                   ),
                   if (description.isNotEmpty) ...[
-                    const SizedBox(height: 4),
+                    const SizedBox(height: 2),
                     Text(
                       description,
                       style: textTheme.bodyMedium,
@@ -114,8 +117,17 @@ class _SettingGroupCardState extends State<SettingGroupCard> {
             ),
           ],
         ),
-      ),
-    );
+      );
+
+    if (widget.asRow) {
+      return Material(
+        color: Colors.transparent,
+        child: InkWell(onTap: openSettingGroupScreen, child: row),
+      );
+    }
+
+    CardContainer cardView =
+        CardContainer(onTap: openSettingGroupScreen, child: row);
 
     return childWidgets.isNotEmpty
         ? showExpandedView

@@ -1,3 +1,4 @@
+import 'package:clock_app/theme/logic/yolo_scheme.dart';
 import 'package:clock_app/app.dart';
 import 'package:clock_app/settings/data/settings_schema.dart';
 import 'package:clock_app/settings/types/setting.dart';
@@ -24,7 +25,7 @@ SettingGroup appearanceSettingsSchema = SettingGroup(
         SwitchSetting(
           "Use Material You",
           (context) => AppLocalizations.of(context)!.useMaterialYouColorSetting,
-          false,
+          true,
           onChange: (context, value) => App.refreshTheme(context),
           searchTags: ["primary", "color", "material"],
         ),
@@ -50,6 +51,16 @@ SettingGroup appearanceSettingsSchema = SettingGroup(
               ValueCondition(["Use Material You"], (value) => value == true)
             ],
             onChange: (context, index) => {App.refreshTheme(context)}),
+        SwitchSetting(
+          "Pure Black",
+          (context) => AppLocalizations.of(context)!.pureBlackSetting,
+          false,
+          onChange: (context, value) => App.refreshTheme(context),
+          searchTags: ["amoled", "oled", "dark", "black"],
+          enableConditions: [
+            ValueCondition(["Use Material You"], (value) => value == true)
+          ],
+        ),
         SwitchSetting(
             "System Dark Mode",
             (context) => AppLocalizations.of(context)!.systemDarkModeSetting,
@@ -127,7 +138,7 @@ SettingGroup appearanceSettingsSchema = SettingGroup(
         ColorSetting(
           "Accent Color",
           (context) => AppLocalizations.of(context)!.accentColorSetting,
-          Colors.cyan,
+          yoloSeed,
           onChange: (context, color) {
             App.refreshTheme(context);
           },
@@ -146,7 +157,7 @@ SettingGroup appearanceSettingsSchema = SettingGroup(
         SwitchSetting(
           "Use Material Style",
           (context) => AppLocalizations.of(context)!.useMaterialStyleSetting,
-          false,
+          true,
           onChange: (context, value) => App.refreshTheme(context),
           searchTags: [
             "navigation",
@@ -161,6 +172,33 @@ SettingGroup appearanceSettingsSchema = SettingGroup(
             "opacity",
             "blur",
           ],
+        ),
+        SliderSetting(
+          "Corner Radius",
+          (context) => AppLocalizations.of(context)!.cornerRadiusSetting,
+          0,
+          40,
+          28,
+          snapLength: 1,
+          onChange: (context, value) => App.refreshTheme(context),
+          searchTags: ["round", "border", "card", "shape"],
+          enableConditions: [
+            ValueCondition(["Use Material Style"], (value) => value == true)
+          ],
+        ),
+        SelectSetting<double>(
+          "Density",
+          (context) => AppLocalizations.of(context)!.densitySetting,
+          [
+            SelectSettingOption(
+                (context) => AppLocalizations.of(context)!.densityCompact, 2),
+            SelectSettingOption(
+                (context) => AppLocalizations.of(context)!.densityCozy, 4),
+            SelectSettingOption(
+                (context) => AppLocalizations.of(context)!.densitySpacious, 6),
+          ],
+          onChange: (context, index) => App.refreshTheme(context),
+          searchTags: ["spacing", "compact", "gap", "card"],
         ),
         CustomSetting<StyleTheme>(
           "Style Theme",
@@ -192,6 +230,9 @@ SettingGroup appearanceSettingsSchema = SettingGroup(
             "border",
             "opacity",
             "blur"
+          ],
+          enableConditions: [
+            ValueCondition(["Use Material Style"], (value) => value == false)
           ],
         ),
       ],

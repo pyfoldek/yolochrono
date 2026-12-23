@@ -1,3 +1,4 @@
+import 'package:clock_app/theme/logic/yolo_scheme.dart';
 import 'package:awesome_notifications/awesome_notifications.dart';
 import 'package:clock_app/alarm/screens/alarm_notification_screen.dart';
 import 'package:clock_app/navigation/data/route_observer.dart';
@@ -133,9 +134,9 @@ class _AppState extends State<App> {
 
     if (useMaterialYou) {
       ColorScheme applightColorScheme = ColorScheme.fromSeed(
-          seedColor: Colors.blue, brightness: Brightness.light);
+          seedColor: yoloSeed, brightness: Brightness.light);
       ColorScheme appDarkColorScheme = ColorScheme.fromSeed(
-          seedColor: Colors.blue, brightness: Brightness.dark);
+          seedColor: yoloSeed, brightness: Brightness.dark);
 
       if (shouldOverrideAccent) {
         applightColorScheme = ColorScheme.fromSeed(
@@ -150,10 +151,13 @@ class _AppState extends State<App> {
           appDarkColorScheme = darkDynamic;
         }
       }
-      lightTheme =
-          getTheme(colorScheme: applightColorScheme, styleTheme: styleTheme);
-      darkTheme =
-          getTheme(colorScheme: appDarkColorScheme, styleTheme: styleTheme);
+      final bool pureBlack = _colorSettings.getSetting("Pure Black").value;
+      lightTheme = getTheme(
+          colorScheme: toYoloScheme(applightColorScheme),
+          styleTheme: styleTheme);
+      darkTheme = getTheme(
+          colorScheme: toYoloScheme(appDarkColorScheme, pureBlack: pureBlack),
+          styleTheme: styleTheme);
       return AppTheme(lightTheme: lightTheme, darkTheme: darkTheme);
     } else {
       ColorSchemeData colorSchemeData =

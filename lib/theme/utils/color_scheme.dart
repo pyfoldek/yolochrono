@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:clock_app/settings/data/settings_schema.dart';
 import 'package:clock_app/settings/types/setting_group.dart';
 import 'package:clock_app/theme/bottom_sheet.dart';
@@ -61,12 +63,34 @@ SettingGroup appearanceSettings = appSettings
   if (styleTheme == null || colorSchemeData == null) {
     return defaultTheme;
   }
+  if (useMaterialStyle) {
+    // Flat cards: depth comes from tone, and only the rounding is adjustable.
+    styleTheme = StyleTheme(
+      shadowElevation: 0,
+      shadowOpacity: 0,
+      shadowBlurRadius: 0,
+      borderRadius: styleSettings.getSetting("Corner Radius").value,
+    );
+  }
   RoundedRectangleBorder shape = RoundedRectangleBorder(
     borderRadius: BorderRadius.circular(styleTheme.borderRadius),
   );
 
+  final ColorScheme scheme = colorScheme ?? getColorScheme(colorSchemeData);
+  PopupMenuThemeData popupMenuTheme =
+      getPopupMenuTheme(colorSchemeData, styleTheme);
+  if (useMaterialStyle) {
+    popupMenuTheme = popupMenuTheme.copyWith(
+      color: scheme.surfaceContainerHigh,
+      elevation: 3,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(min(styleTheme.borderRadius, 24)),
+      ),
+    );
+  }
+
   return defaultTheme.copyWith(
-    colorScheme: colorScheme ?? getColorScheme(colorSchemeData),
+    colorScheme: scheme,
     scaffoldBackgroundColor: colorSchemeData.background,
     cardColor: colorSchemeData.card,
     radioTheme: getRadioTheme(colorSchemeData),
@@ -79,7 +103,7 @@ SettingGroup appearanceSettings = appSettings
     splashColor: colorSchemeData.background,
     snackBarTheme: getSnackBarTheme(colorSchemeData, styleTheme),
     inputDecorationTheme: getInputTheme(colorSchemeData, styleTheme),
-    popupMenuTheme: getPopupMenuTheme(colorSchemeData, styleTheme),
+    popupMenuTheme: popupMenuTheme,
     switchTheme: getSwitchTheme(colorSchemeData),
     sliderTheme: getSliderTheme(colorSchemeData),
     cardTheme: defaultTheme.cardTheme.copyWith(shape: shape),
@@ -102,6 +126,7 @@ SettingGroup appearanceSettings = appSettings
               ) ??
           const ThemeStyleExtension(),
           defaultTheme.extension<ThemeSettingExtension>()?.copyWith(
+                gap: styleSettings.getSetting("Density").value,
                 useMaterialYou: useMaterialYou,
                 useMaterialStyle: useMaterialStyle,
               ) ?? 

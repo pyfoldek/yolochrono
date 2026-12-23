@@ -9,11 +9,11 @@ class StaticListView extends StatelessWidget {
   Widget build(BuildContext context) {
     return SingleChildScrollView(
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16.0),
+        padding: const EdgeInsets.symmetric(horizontal: 8.0),
         child: Column(
           children: [
             ...children,
-            const SizedBox(height: 16),
+            SizedBox(height: 16 + MediaQuery.paddingOf(context).bottom),
           ],
         ),
       ),

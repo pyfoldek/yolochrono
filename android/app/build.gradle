@@ -52,7 +52,7 @@ android {
     }
 
     defaultConfig {
-        applicationId "com.vicolo.chrono"
+        applicationId "org.pyfold.yolochrono"
         minSdkVersion 21
         targetSdkVersion flutter.targetSdkVersion
         versionCode flutterVersionCode.toInteger()  
@@ -94,12 +94,12 @@ android {
     productFlavors {
       prod {
         dimension "app"
-        resValue "string", "app_name", "Chrono"
+        resValue "string", "app_name", "YoloChrono"
       }
 
       dev {
         dimension "app"
-        resValue "string", "app_name", "Chrono Dev"
+        resValue "string", "app_name", "YoloChrono Dev"
         // versionNameSuffix "-dev",
         applicationIdSuffix ".dev"
       }

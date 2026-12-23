@@ -1,3 +1,5 @@
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:clock_app/clock/screens/night_clock_screen.dart';
 import 'package:clock_app/clock/screens/search_city_screen.dart';
 import 'package:clock_app/clock/types/city.dart';
 import 'package:clock_app/clock/widgets/timezone_card.dart';
@@ -25,6 +27,8 @@ class _ClockScreenState extends State<ClockScreen> {
   late Setting clockNumeralTypeSetting;
   late Setting clockTicksTypeSetting;
   late Setting showDigitalClockSetting;
+  late Setting clockScaleSetting;
+  late Setting clockWeightSetting;
 
   final _listController = PersistentListController<City>();
 
@@ -49,6 +53,11 @@ class _ClockScreenState extends State<ClockScreen> {
     showDigitalClockSetting =
         clockStyleSettingGroup.getSetting("showDigitalClock");
 
+    clockScaleSetting = clockStyleSettingGroup.getSetting("clockScale");
+    clockWeightSetting = clockStyleSettingGroup.getSetting("clockWeight");
+
+    clockScaleSetting.addListener(update);
+    clockWeightSetting.addListener(update);
     showSecondsSetting.addListener(update);
     clockTypeSetting.addListener(update);
     clockNumberTypeSetting.addListener(update);
@@ -59,6 +68,8 @@ class _ClockScreenState extends State<ClockScreen> {
 
   @override
   void dispose() {
+    clockScaleSetting.removeListener(update);
+    clockWeightSetting.removeListener(update);
     showSecondsSetting.removeListener(update);
     clockTypeSetting.removeListener(update);
     clockNumberTypeSetting.removeListener(update);
@@ -76,6 +87,7 @@ class _ClockScreenState extends State<ClockScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final double scale = clockScaleSetting.value / 100;
     return Stack(children: [
       Column(children: [
         Padding(
@@ -87,11 +99,17 @@ class _ClockScreenState extends State<ClockScreen> {
                   numbersType: clockNumberTypeSetting.value,
                   numeralType: clockNumeralTypeSetting.value,
                   ticksType: clockTicksTypeSetting.value,
+                  scale: scale,
                 )
-              : DigitalClock(
-                  shouldShowDate: true,
-                  shouldShowSeconds: showSecondsSetting.value,
-                  horizontalAlignment: ElementAlignment.center,
+              : FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: DigitalClock(
+                    scale: scale,
+                    weight: clockWeightSetting.value,
+                    shouldShowDate: true,
+                    shouldShowSeconds: showSecondsSetting.value,
+                    horizontalAlignment: ElementAlignment.center,
+                  ),
                 ),
         ),
         // const SizedBox(height: 8),
@@ -114,7 +132,16 @@ class _ClockScreenState extends State<ClockScreen> {
             MaterialPageRoute(builder: (context) => const SearchCityScreen()),
           ).then(_handleSearchReturn);
         },
-      )
+      ),
+      FAB(
+        position: FabPosition.bottomLeft,
+        icon: Icons.bedtime_rounded,
+        label: AppLocalizations.of(context)!.nightClock,
+        onPressed: () => Navigator.push(
+          context,
+          MaterialPageRoute(builder: (context) => const NightClockScreen()),
+        ),
+      ),
     ]);
   }
 }

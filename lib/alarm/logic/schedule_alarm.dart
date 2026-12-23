@@ -1,3 +1,4 @@
+import 'package:clock_app/developer/logic/log_policy.dart';
 import 'dart:io';
 import 'package:android_alarm_manager_plus/android_alarm_manager_plus.dart';
 import 'package:clock_app/alarm/logic/alarm_isolate.dart';
@@ -10,6 +11,38 @@ import 'package:clock_app/common/utils/list_storage.dart';
 import 'package:clock_app/common/utils/time_of_day.dart';
 import 'package:clock_app/developer/logic/logger.dart';
 import 'package:clock_app/settings/data/settings_schema.dart';
+
+Future<void> _recordEvent(int scheduleId, DateTime startDate,
+    String description, ScheduledNotificationType type) async {
+  final List<AlarmEvent> events = await loadList<AlarmEvent>('alarm_events');
+  for (final event in events) {
+    if (event.scheduleId == scheduleId) event.isActive = false;
+  }
+  events.insert(
+      0,
+      AlarmEvent(
+        scheduleId: scheduleId,
+        description: description,
+        startDate: startDate,
+        eventTime: DateTime.now(),
+        notificationType: type,
+        isActive: true,
+      ));
+  final int maxLogs = appSettings
+      .getGroup('Developer Options')
+      .getSetting('Max logs')
+      .value
+      .floor();
+  await saveList<AlarmEvent>('alarm_events', events.take(maxLogs).toList());
+}
+
+Future<void> _deactivateEvents(int scheduleId) async {
+  final List<AlarmEvent> events = await loadList<AlarmEvent>('alarm_events');
+  for (final event in events) {
+    if (event.scheduleId == scheduleId) event.isActive = false;
+  }
+  await saveList<AlarmEvent>('alarm_events', events);
+}
 
 Future<void> scheduleAlarm(
   int scheduleId,
@@ -27,13 +60,6 @@ Future<void> scheduleAlarm(
 
   if (!Platform.environment.containsKey('FLUTTER_TEST')) {
     // await cancelAlarm(scheduleId, type);
-    List<AlarmEvent> alarmEvents = await loadList<AlarmEvent>('alarm_events');
-    for (var event in alarmEvents) {
-      if (event.scheduleId == scheduleId) {
-        event.isActive = false;
-      }
-    }
-
     String name = type == ScheduledNotificationType.alarm
         ? 'alarm_schedule_ids'
         : 'timer_schedule_ids';
@@ -46,26 +72,9 @@ Future<void> scheduleAlarm(
 
     AndroidAlarmManager.cancel(scheduleId);
 
-    // This is for logging purposes
-    alarmEvents.insert(
-        0,
-        AlarmEvent(
-          scheduleId: scheduleId,
-          description: description,
-          startDate: startDate,
-          eventTime: DateTime.now(),
-          notificationType: type,
-          isActive: true,
-        ));
-    int maxLogs = appSettings
-        .getGroup('Developer Options')
-        .getSetting('Max logs')
-        .value
-        .floor();
-    while (alarmEvents.length > maxLogs) {
-      alarmEvents.removeLast();
+    if (keepLogs) {
+      await _recordEvent(scheduleId, startDate, description, type);
     }
-    await saveList<AlarmEvent>('alarm_events', alarmEvents);
 
     // We store all scheduled ids so we can cancel them all if needed
     scheduleIds.add(ScheduleId(id: scheduleId));
@@ -99,13 +108,7 @@ Future<void> scheduleAlarm(
 
 Future<void> cancelAlarm(int scheduleId, ScheduledNotificationType type) async {
   if (!Platform.environment.containsKey('FLUTTER_TEST')) {
-    List<AlarmEvent> alarmEvents = await loadList<AlarmEvent>('alarm_events');
-    for (var event in alarmEvents) {
-      if (event.scheduleId == scheduleId) {
-        event.isActive = false;
-      }
-    }
-    await saveList<AlarmEvent>('alarm_events', alarmEvents);
+    if (keepLogs) await _deactivateEvents(scheduleId);
 
     String name = type == ScheduledNotificationType.alarm
         ? 'alarm_schedule_ids'

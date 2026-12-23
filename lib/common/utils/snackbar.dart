@@ -64,10 +64,6 @@ SnackBar getSnackbar(String text,
     bottom = 4;
   }
 
-  if (useMaterialStyle) {
-    bottom += 20;
-  }
-
   return SnackBar(
     content: Container(
       constraints: const BoxConstraints(minHeight: 56),

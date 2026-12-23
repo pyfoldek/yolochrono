@@ -1,3 +1,4 @@
+import 'package:clock_app/settings/widgets/settings_home.dart';
 import 'package:clock_app/common/widgets/list/static_list_view.dart';
 import 'package:clock_app/navigation/widgets/search_top_bar.dart';
 import 'package:clock_app/settings/data/settings_schema.dart';
@@ -67,7 +68,13 @@ class _SettingGroupScreenState extends State<SettingGroupScreen> {
       body: StaticListView(
         children: _searchedItems.isEmpty
             ? [
-                ...getSettingWidgets(
+                if (identical(widget.settingGroup, appSettings))
+                  SettingsHome(
+                    settings: appSettings,
+                    onReturn: () => setState(() {}),
+                  )
+                else
+                  ...getSettingWidgets(
                   widget.settingGroup.settingItems,
                   checkDependentEnableConditions: () => setState(() {}),
                   onSettingChanged: () {

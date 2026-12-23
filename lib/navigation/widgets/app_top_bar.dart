@@ -1,3 +1,4 @@
+import 'package:clock_app/common/widgets/icon_tile.dart';
 import 'package:clock_app/developer/logic/logger.dart';
 import 'package:clock_app/settings/data/settings_schema.dart';
 import 'package:flutter/material.dart';
@@ -10,7 +11,7 @@ class AppTopBar extends StatelessWidget implements PreferredSizeWidget {
   final Color? systemNavBarColor;
 
   @override
-  Size get preferredSize => const Size(0, 56);
+  Size get preferredSize => const Size(0, 68);
 
   const AppTopBar({
     super.key,
@@ -42,10 +43,14 @@ class AppTopBar extends StatelessWidget implements PreferredSizeWidget {
 
     Widget? barTitleWidget = titleWidget ??
         (title != null
-            ? Text(
-                title!,
-                style: textTheme.titleMedium?.copyWith(
-                  color: colorScheme.onBackground.withOpacity(0.6),
+            ? Expanded(
+                child: Text(
+                  title!,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: textTheme.titleMedium?.copyWith(
+                    color: colorScheme.onBackground,
+                  ),
                 ),
               )
             : null);
@@ -74,12 +79,12 @@ class AppTopBar extends StatelessWidget implements PreferredSizeWidget {
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               if (showBackButton) ...[
-                IconButton(
-                    icon: Icon(Icons.arrow_back,
-                        color: colorScheme.onSurface.withOpacity(0.8)),
-                    onPressed: () => Navigator.of(context).pop(),
-                    padding: EdgeInsets.zero),
-                const SizedBox(width: 8)
+                RoundIconButton(
+                    icon: Icons.arrow_back_rounded,
+                    label:
+                        MaterialLocalizations.of(context).backButtonTooltip,
+                    onPressed: () => Navigator.of(context).pop()),
+                const SizedBox(width: 14)
               ],
               if (!showBackButton) const SizedBox(width: 16),
               if (barTitleWidget != null) barTitleWidget,

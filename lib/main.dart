@@ -1,3 +1,5 @@
+import 'package:clock_app/system/logic/window_control.dart';
+import 'package:clock_app/settings/data/settings_schema.dart';
 import 'dart:core';
 
 import 'package:android_alarm_manager_plus/android_alarm_manager_plus.dart';
@@ -52,6 +54,9 @@ void main() async {
   initForegroundTask();
   initBackgroundService();
   initializeIsolatePorts();
+
+  WindowControl.setSecure(
+      appSettings.getGroup("Privacy").getSetting("Block Screenshots").value);
 
   runApp(const App());
 

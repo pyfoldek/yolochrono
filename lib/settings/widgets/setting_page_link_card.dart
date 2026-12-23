@@ -1,3 +1,4 @@
+import 'package:clock_app/common/widgets/icon_tile.dart';
 import 'package:clock_app/common/widgets/card_container.dart';
 import 'package:clock_app/settings/types/setting_link.dart';
 import 'package:flutter/material.dart';
@@ -35,14 +36,12 @@ class _SettingPageLinkCardState<T> extends State<SettingPageLinkCard> {
           );
         },
         child: Padding(
-          padding: const EdgeInsets.all(16),
+          padding: EdgeInsets.symmetric(
+              horizontal: 16, vertical: widget.setting.icon == null ? 16 : 11),
           child: Row(
             children: [
               if (widget.setting.icon != null)
-                Icon(
-                  widget.setting.icon,
-                  color: colorScheme.onBackground,
-                ),
+                IconTile(widget.setting.icon!),
               if (widget.setting.icon != null) const SizedBox(width: 16),
               Expanded(
                 child: Column(

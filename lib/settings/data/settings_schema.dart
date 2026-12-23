@@ -1,3 +1,4 @@
+import 'package:clock_app/settings/data/privacy_settings_schema.dart';
 import 'package:clock_app/alarm/data/alarm_app_settings_schema.dart';
 import 'package:clock_app/clock/data/clock_settings_schema.dart';
 import 'package:clock_app/developer/data/developer_settings_schema.dart';
@@ -16,7 +17,7 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 
 // Increment this after every schema change
-const int settingsSchemaVersion = 7;
+const int settingsSchemaVersion = 8;
 
 SettingGroup appSettings = SettingGroup(
   "Settings",
@@ -26,6 +27,7 @@ SettingGroup appSettings = SettingGroup(
   [
     generalSettingsSchema,
     appearanceSettingsSchema,
+    privacySettingsSchema,
     alarmAppSettingsSchema,
     clockSettingsSchema,
     timerAppSettingsSchema,
@@ -38,7 +40,7 @@ SettingGroup appSettings = SettingGroup(
       "About",
       (context) => AppLocalizations.of(context)!.aboutSettingGroup,
       const AboutScreen(),
-      icon: Icons.info_outline_rounded,
+      icon: Icons.info_rounded,
     ),
   ],
 );

@@ -1,3 +1,4 @@
+import 'package:clock_app/common/widgets/icon_tile.dart';
 import 'package:clock_app/alarm/logic/schedule_description.dart';
 import 'package:clock_app/alarm/logic/time_icon.dart';
 import 'package:clock_app/alarm/screens/alarm_notification_screen.dart';
@@ -137,9 +138,20 @@ class _AlarmCardState extends State<AlarmCard> {
     }
 
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+      padding: const EdgeInsets.fromLTRB(14, 4, 14, 4),
       child: Row(
         children: [
+          IconTile(
+            timeOfDayIcon.icon,
+            size: 52,
+            color: widget.alarm.isEnabled
+                ? timeOfDayIcon.color.withOpacity(0.18)
+                : colorScheme.onSurface.withOpacity(0.06),
+            iconColor: widget.alarm.isEnabled
+                ? timeOfDayIcon.color
+                : colorScheme.onSurface.withOpacity(0.5),
+          ),
+          const SizedBox(width: 14),
           Expanded(
             flex: 999,
             child: Padding(
@@ -171,14 +183,6 @@ class _AlarmCardState extends State<AlarmCard> {
                   ),
                   Row(
                     children: [
-                      Icon(
-                        timeOfDayIcon.icon,
-                        color: widget.alarm.isEnabled
-                            ? timeOfDayIcon.color
-                            : colorScheme.onBackground.withOpacity(0.6),
-                        size: 24,
-                      ),
-                      const SizedBox(width: 8),
                       Flexible(
                         child: Text(
                           getAlarmScheduleDescription(

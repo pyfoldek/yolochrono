@@ -1,3 +1,5 @@
+import 'package:clock_app/sleep/screens/sleep_screen.dart';
+import 'package:clock_app/alarm/widgets/alarm_header.dart';
 import 'package:clock_app/alarm/data/alarm_list_filters.dart';
 import 'package:clock_app/alarm/data/alarm_sort_options.dart';
 import 'package:clock_app/alarm/logic/new_alarm_snackbar.dart';
@@ -196,22 +198,20 @@ class _AlarmScreenState extends State<AlarmScreen> {
     _selectTime();
   }
 
-  List<ListFilterItem<Alarm>> _getListFilterItems() {
-    List<ListFilterItem<Alarm>> listFilterItems =
-        _showFilters.value ? [...alarmListFilters] : [];
+  Future<void> _handleQuickAlarm(Duration duration) async {
+    final Alarm alarm = Alarm(Time.fromNow(duration));
+    // A one-off alarm would only clutter the list after it rings.
+    alarm.setSettingWithoutNotify("Delete After Ringing", true);
+    _listController.addItem(alarm);
+  }
 
-    if (nextAlarm != null && _showNextAlarm.value) {
-      if (nextAlarm!.currentScheduleDateTime != null) {
-        listFilterItems.insert(
-            0,
-            ListFilter<Alarm>(
-              (context) => getNextAlarmText(context, nextAlarm!),
-              (alarm) => alarm.id == nextAlarm!.id,
-            ));
-      }
-    }
-
-    return listFilterItems;
+  Future<void> _handleOpenSleep() async {
+    ScaffoldMessenger.of(context).removeCurrentSnackBar();
+    final Time? time = await Navigator.push<Time>(
+      context,
+      MaterialPageRoute(builder: (context) => const SleepScreen()),
+    );
+    if (time != null) _listController.addItem(Alarm(time));
   }
 
   Future<void> _selectTime() async {
@@ -310,8 +310,12 @@ class _AlarmScreenState extends State<AlarmScreen> {
             setState(() {});
           },
           isSelectable: true,
-          // header: getNextAlarmWidget(),
-          listFilters: _getListFilterItems(),
+          header: AlarmHeader(
+            nextAlarm: _showNextAlarm.value ? nextAlarm : null,
+            onQuickAlarm: _handleQuickAlarm,
+            onOpenSleep: _handleOpenSleep,
+          ),
+          listFilters: _showFilters.value ? alarmListFilters : [],
           customActions: _getCustomActions(),
           sortOptions: _showSort.value ? alarmSortOptions : [],
         ),

@@ -10,6 +10,7 @@ class TimeDisplay extends StatelessWidget {
     required this.fontSize,
     this.height,
     this.color,
+    this.weight = 700,
     required this.dateTime,
   });
 
@@ -18,6 +19,9 @@ class TimeDisplay extends StatelessWidget {
   final double fontSize;
   final double? height;
   final Color? color;
+
+  /// Weight of the digits, from 300 to 900.
+  final double weight;
 
   @override
   Widget build(BuildContext context) {
@@ -29,6 +33,8 @@ class TimeDisplay extends StatelessWidget {
             fontSize: fontSize,
             height: height,
             color: color,
+            fontVariations: [FontVariation('wght', weight)],
+            fontFeatures: const [FontFeature.tabularFigures()],
           ),
     );
   }

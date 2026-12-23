@@ -3,15 +3,15 @@ import 'package:flutter/material.dart';
 
 TextTheme textTheme = const TextTheme(
   titleLarge: TextStyle(
-    fontSize: 32,
+    fontSize: 28,
     fontVariations: FontVariations.semiBold,
   ),
   titleMedium: TextStyle(
-    fontSize: 20,
+    fontSize: 22,
     fontVariations: FontVariations.semiBold,
   ),
   titleSmall: TextStyle(
-    fontSize: 12,
+    fontSize: 13,
     fontVariations: FontVariations.semiBold,
   ),
   displayLarge: TextStyle(
@@ -19,23 +19,23 @@ TextTheme textTheme = const TextTheme(
     fontVariations: FontVariations.bold,
   ),
   displayMedium: TextStyle(
-    fontSize: 28,
+    fontSize: 30,
     fontVariations: FontVariations.bold,
   ),
   displaySmall: TextStyle(
-    fontSize: 16,
+    fontSize: 17,
     fontVariations: FontVariations.bold,
   ),
   bodyLarge: TextStyle(
-    fontSize: 16,
+    fontSize: 17,
     fontVariations: FontVariations.regular,
   ),
   bodyMedium: TextStyle(
-    fontSize: 12,
+    fontSize: 14,
     fontVariations: FontVariations.regular,
   ),
   bodySmall: TextStyle(
-    fontSize: 10,
+    fontSize: 12,
     fontVariations: FontVariations.regular,
   ),
   labelLarge: TextStyle(
@@ -55,11 +55,11 @@ TextTheme textTheme = const TextTheme(
     fontVariations: FontVariations.semiBold,
   ),
   headlineMedium: TextStyle(
-    fontSize: 16,
+    fontSize: 17,
     fontVariations: FontVariations.semiBold,
   ),
   headlineSmall: TextStyle(
-    fontSize: 12,
+    fontSize: 13,
     fontVariations: FontVariations.semiBold,
   ),
 );

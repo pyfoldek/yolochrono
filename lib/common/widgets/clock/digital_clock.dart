@@ -1,7 +1,7 @@
 import 'package:clock_app/common/widgets/clock/digital_clock_display.dart';
 import 'package:clock_app/navigation/types/alignment.dart';
 import 'package:flutter/material.dart';
-import 'package:timer_builder/timer_builder.dart';
+import 'package:clock_app/common/widgets/clock_ticker.dart';
 import 'package:timezone/timezone.dart' as timezone;
 
 enum ClockType {
@@ -16,6 +16,7 @@ class DigitalClock extends StatelessWidget {
     this.shouldShowDate = false,
     this.shouldShowSeconds = false,
     this.color,
+    this.weight = 700,
     this.timezoneLocation,
     this.horizontalAlignment = ElementAlignment.start,
   });
@@ -25,11 +26,15 @@ class DigitalClock extends StatelessWidget {
   final bool shouldShowDate;
   final bool shouldShowSeconds;
   final Color? color;
+
+  /// Weight of the digits, from 300 to 900.
+  final double weight;
   final timezone.Location? timezoneLocation;
 
   @override
   Widget build(BuildContext context) {
-    return TimerBuilder.periodic(const Duration(seconds: 1),
+    return ClockTicker(
+        seconds: shouldShowSeconds,
         builder: (context) {
       DateTime dateTime;
       if (timezoneLocation != null) {
@@ -41,6 +46,7 @@ class DigitalClock extends StatelessWidget {
         scale: scale,
         shouldShowDate: shouldShowDate,
         color: color,
+        weight: weight,
         shouldShowSeconds: shouldShowSeconds,
         dateTime: dateTime,
         horizontalAlignment: horizontalAlignment,

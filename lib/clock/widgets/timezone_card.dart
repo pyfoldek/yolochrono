@@ -3,7 +3,7 @@ import 'package:clock_app/common/utils/popup_action.dart';
 import 'package:clock_app/common/widgets/card_edit_menu.dart';
 import 'package:clock_app/common/widgets/clock/digital_clock.dart';
 import 'package:flutter/material.dart';
-import 'package:timer_builder/timer_builder.dart';
+import 'package:clock_app/common/widgets/clock_ticker.dart';
 import 'package:timezone/timezone.dart' as timezone;
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
@@ -66,7 +66,7 @@ class TimeZoneCard extends StatelessWidget {
               children: [
                 DigitalClock(
                   timezoneLocation: _timezoneLocation,
-                  scale: 0.4,
+                  scale: 0.5,
                 ),
                 const SizedBox(height: 4),
                 Text(
@@ -88,13 +88,12 @@ class TimeZoneCard extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
-              TimerBuilder.periodic(
-                const Duration(seconds: 1),
+              ClockTicker(
                 builder: (context) {
                   return Text(
                     _getOffsetDescription(context),
                     style: textTheme.bodyMedium?.copyWith(
-                        height: 0.5,
+                        height: 1,
                         color: colorScheme.onSurface.withOpacity(0.8)),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,

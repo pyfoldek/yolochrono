@@ -103,7 +103,7 @@ SettingGroup alarmAppSettingsSchema = SettingGroup(
       SwitchSetting("Show Sort",
           (context) => AppLocalizations.of(context)!.showSortSetting, true),
           SwitchSetting("Show Next Alarm",
-          (context) => AppLocalizations.of(context)!.showNextAlarm, false),
+          (context) => AppLocalizations.of(context)!.showNextAlarm, true),
 
     ]),
     SettingGroup(

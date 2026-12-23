@@ -4,12 +4,13 @@ import 'dart:isolate';
 import 'package:clock_app/alarm/logic/new_alarm_snackbar.dart';
 import 'package:clock_app/alarm/types/alarm.dart';
 import 'package:clock_app/common/utils/snackbar.dart';
-import 'package:clock_app/common/widgets/card_container.dart';
+import 'package:clock_app/common/widgets/icon_tile.dart';
 import 'package:clock_app/icons/flux_icons.dart';
 import 'package:clock_app/navigation/data/tabs.dart';
 import 'package:clock_app/navigation/types/quick_action_controller.dart';
 import 'package:clock_app/navigation/widgets/app_navigation_bar.dart';
 import 'package:clock_app/navigation/widgets/app_top_bar.dart';
+import 'package:clock_app/navigation/widgets/yolo_nav_bar.dart';
 import 'package:clock_app/settings/data/general_settings_schema.dart';
 import 'package:clock_app/settings/data/settings_schema.dart';
 import 'package:clock_app/settings/screens/settings_group_screen.dart';
@@ -21,7 +22,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_foreground_task/flutter_foreground_task.dart';
-import 'package:material_color_utilities/palettes/tonal_palette.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:receive_intent/receive_intent.dart' as intent_handler;
 
 // The callback function should always be a top-level function.
@@ -191,12 +192,17 @@ class _NavScaffoldState extends State<NavScaffold> {
         theme.extension<ThemeSettingExtension>()!;
     ColorScheme colorScheme = theme.colorScheme;
 
-    TonalPalette tonalPalette = toTonalPalette(colorScheme.surface.value);
+    void openSettings() {
+      ScaffoldMessenger.of(context).removeCurrentSnackBar();
+      Navigator.push(
+          context,
+          MaterialPageRoute(
+              builder: (context) =>
+                  SettingGroupScreen(settingGroup: appSettings)));
+    }
 
-    Color materialNavColor = themeSettings.useMaterialYou
-        ? Color(tonalPalette
-            .get(Theme.of(context).brightness == Brightness.light ? 96 : 15))
-        : colorScheme.surface;
+    final bool floatingBar = orientation == Orientation.portrait &&
+        themeSettings.useMaterialStyle;
 
     return WithForegroundTask(
       child: Scaffold(
@@ -204,52 +210,34 @@ class _NavScaffoldState extends State<NavScaffold> {
             ? AppTopBar(
                 titleWidget: Text(
                   tabs[_selectedTabIndex].title,
-                  style: textTheme.titleMedium?.copyWith(
-                    color: colorScheme.onBackground.withOpacity(0.6),
+                  style: textTheme.titleLarge?.copyWith(
+                    color: colorScheme.onBackground,
                   ),
                 ),
-                systemNavBarColor:
-                    themeSettings.useMaterialStyle ? materialNavColor : null,
                 actions: [
-                  IconButton(
-                    onPressed: () {
-                      ScaffoldMessenger.of(context).removeCurrentSnackBar();
-                      Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                              builder: (context) => SettingGroupScreen(
-                                  settingGroup: appSettings)));
-                    },
-                    icon: const Icon(FluxIcons.settings,
-                        semanticLabel: "Settings"),
-                    color: colorScheme.onBackground.withOpacity(0.8),
+                  RoundIconButton(
+                    onPressed: openSettings,
+                    icon: FluxIcons.settings,
+                    label: AppLocalizations.of(context)!.settings,
                   ),
                 ],
               )
             : null,
         bottomNavigationBar: orientation == Orientation.portrait
             ? themeSettings.useMaterialStyle
-                ? NavigationBar(
-                    labelBehavior:
-                        NavigationDestinationLabelBehavior.onlyShowSelected,
+                ? YoloNavBar(
+                    tabs: tabs,
                     selectedIndex: _selectedTabIndex,
-                    backgroundColor: materialNavColor,
-                    onDestinationSelected: _onTabSelected,
-                    destinations: <Widget>[
-                      for (final tab in tabs)
-                        NavigationDestination(
-                          icon: Icon(tab.icon),
-                          label: tab.title,
-                        )
-                    ],
+                    onSelected: _onTabSelected,
                   )
                 : AppNavigationBar(
                     selectedTabIndex: _selectedTabIndex,
                     onTabSelected: _onTabSelected,
                   )
             : null,
-        extendBody: false,
+        extendBody: floatingBar,
         body: SafeArea(
+          bottom: !floatingBar,
           child: Row(
             children: [
               if (orientation == Orientation.landscape)
@@ -265,18 +253,10 @@ class _NavScaffoldState extends State<NavScaffold> {
                       style: textTheme.headlineSmall?.copyWith(
                         color: colorScheme.onBackground.withOpacity(0.6),
                       )),
-                  trailing: IconButton(
-                    onPressed: () {
-                      ScaffoldMessenger.of(context).removeCurrentSnackBar();
-                      Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                              builder: (context) => SettingGroupScreen(
-                                  settingGroup: appSettings)));
-                    },
-                    icon: const Icon(FluxIcons.settings,
-                        semanticLabel: "Settings"),
-                    color: colorScheme.onBackground.withOpacity(0.8),
+                  trailing: RoundIconButton(
+                    onPressed: openSettings,
+                    icon: FluxIcons.settings,
+                    label: AppLocalizations.of(context)!.settings,
                   ),
                   selectedIndex: _selectedTabIndex,
                   onDestinationSelected: _onTabSelected,

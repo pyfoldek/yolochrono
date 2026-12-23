@@ -7,8 +7,8 @@ var logger = Logger(
   filter: FileLogFilter(),
   output: FileLoggerOutput(),
   printer: PrettyPrinter(
-    methodCount: 100, // Number of method calls to be displayed
-    errorMethodCount: 100, // Number of method calls if stacktrace is provided
+    methodCount: 0, // Collecting a stack trace for every message is slow
+    errorMethodCount: 20, // Number of method calls if stacktrace is provided
     lineLength: 80, // Width of the output
     colors: true, // Colorful log messages
     printEmojis: true, // Print an emoji for each log message

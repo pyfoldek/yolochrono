@@ -3,7 +3,7 @@ import 'package:clock_app/common/types/clock_settings_types.dart';
 import 'package:clock_app/common/widgets/card_container.dart';
 import 'package:clock_app/common/widgets/clock/analog_clock/analog_clock_display.dart';
 import 'package:flutter/material.dart';
-import 'package:timer_builder/timer_builder.dart';
+import 'package:clock_app/common/widgets/clock_ticker.dart';
 import 'package:timezone/timezone.dart' as timezone;
 
 class AnalogClock extends StatelessWidget {
@@ -13,6 +13,7 @@ class AnalogClock extends StatelessWidget {
   final ClockNumeralType numeralType;
   final timezone.Location? timezoneLocation;
   final bool showSeconds;
+  final double scale;
 
   const AnalogClock({
     super.key,
@@ -22,6 +23,7 @@ class AnalogClock extends StatelessWidget {
     this.numeralType = ClockNumeralType.arabic,
     this.showSeconds = false,
     this.timezoneLocation,
+    this.scale = 1,
   });
 
   @override
@@ -29,7 +31,8 @@ class AnalogClock extends StatelessWidget {
     ThemeData theme = Theme.of(context);
     ColorScheme colorScheme = theme.colorScheme;
 
-    return TimerBuilder.periodic(const Duration(seconds: 1),
+    return ClockTicker(
+        seconds: showSeconds,
         builder: (context) {
       DateTime dateTime;
       if (timezoneLocation != null) {
@@ -42,8 +45,8 @@ class AnalogClock extends StatelessWidget {
           AnalogClockDisplay(
             decoration: getCardDecoration(context,
                 color: getCardColor(context), boxShape: BoxShape.circle),
-            width: 220.0,
-            height: 220.0,
+            width: 220.0 * scale,
+            height: 220.0 * scale,
             isLive: true,
             hourHandColor: colorScheme.onSurface,
             minuteHandColor: colorScheme.onSurface,
@@ -54,7 +57,7 @@ class AnalogClock extends StatelessWidget {
             ticksType: ticksType,
             tickColor: colorScheme.onSurface.withOpacity(0.6),
             numeralType: numeralType,
-            textScaleFactor: 1.4,
+            textScaleFactor: 1.4 * scale,
             digitalClockColor: colorScheme.onSurface.withOpacity(0.6),
             showDigitalClock: showDigitalClock,
             dateTime: dateTime,

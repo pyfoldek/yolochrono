@@ -1,4 +1,5 @@
-import 'package:clock_app/common/widgets/card_container.dart';
+import 'dart:math';
+
 import 'package:clock_app/icons/flux_icons.dart';
 import 'package:clock_app/settings/data/settings_schema.dart';
 import 'package:clock_app/settings/types/setting.dart';
@@ -16,7 +17,10 @@ class FAB extends StatefulWidget {
     this.bottomPadding = 0,
     this.size = 1,
     this.position = FabPosition.bottomRight,
+    this.label,
   });
+
+  final String? label;
 
   final VoidCallback? onPressed;
   final IconData icon;
@@ -64,28 +68,41 @@ class _FABState extends State<FAB> {
             : FabPosition.bottomRight
         : widget.position;
 
-    double bottomPadding = themeSettings.useMaterialStyle
-        ? widget.bottomPadding + 20
-        : widget.bottomPadding;
+    // The body reaches under the floating navigation bar, which reports its
+    // height as bottom padding.
+    final double bottomPadding = widget.bottomPadding +
+        MediaQuery.paddingOf(context).bottom +
+        (themeSettings.useMaterialStyle ? 12 : 0);
+    final double iconSize = 24 + 8 * (widget.size - 1);
+    final double extent = iconSize + 38;
+    final double offset = 16 + widget.index * (extent + 10);
 
     return Positioned(
       bottom: bottomPadding,
       right: position == FabPosition.bottomRight
-          ? 16 + (widget.index * 24 * widget.size) + widget.index * 36
+          ? offset
           : null,
       left: position == FabPosition.bottomLeft
-          ? 16 + (widget.index * 24 * widget.size) + widget.index * 36
+          ? offset
           : null,
-      child: CardContainer(
-        elevationMultiplier: 2,
+      child: Material(
         color: colorScheme.primary,
-        onTap: widget.onPressed,
-        child: Padding(
-          padding: const EdgeInsets.all(16.0),
-          child: Icon(
-            widget.icon,
-            color: colorScheme.onPrimary,
-            size: 24 * widget.size,
+        elevation: 3,
+        shadowColor: colorScheme.shadow,
+        borderRadius: BorderRadius.circular(
+            min(theme.extension<ThemeStyleExtension>()!.borderRadius,
+                extent * 0.36)),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: widget.onPressed,
+          child: SizedBox.square(
+            dimension: extent,
+            child: Icon(
+              widget.icon,
+              color: colorScheme.onPrimary,
+              size: iconSize,
+              semanticLabel: widget.label,
+            ),
           ),
         ),
       ),

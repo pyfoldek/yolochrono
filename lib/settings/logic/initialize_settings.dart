@@ -1,3 +1,4 @@
+import 'package:clock_app/developer/logic/log_policy.dart';
 import 'dart:io';
 
 import 'package:awesome_notifications/awesome_notifications.dart';
@@ -73,7 +74,10 @@ Future<void> initializeStorage([bool clearSettingsOnDebug = true]) async {
   await initList<ColorSchemeData>('color_schemes', defaultColorSchemes);
   await initList<StyleTheme>('style_themes', defaultStyleThemes);
   await initList<TimerPreset>("timer_presets", defaultTimerPresets);
-  await initList<FileItem>("ringtones", await getSystemRingtones());
+  // Asking the system for its ringtones is slow, so do it only the first time.
+  if (!textFileExistsSync("ringtones")) {
+    await initList<FileItem>("ringtones", await getSystemRingtones());
+  }
   await initTextFile("time_format_string", "h:mm a");
   await initializeDatabases();
 
@@ -90,4 +94,5 @@ Future<void> initializeSettings() async {
   }
 
   await appSettings.load();
+  keepLogs = appSettings.getGroup("Privacy").getSetting("Keep Logs").value;
 }

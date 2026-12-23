@@ -387,8 +387,10 @@ class _CustomListViewState<Item extends ListItem>
                 proxyDecorator: (widget, index, animation) =>
                     reorderableListDecorator(context, widget),
                 items: currentList,
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                // Leaves room to scroll the last card out from under the
+                // button and the floating navigation bar.
+                padding: EdgeInsets.fromLTRB(
+                    8, 4, 8, 88 + MediaQuery.paddingOf(context).bottom),
                 isSameItem: (a, b) => a.id == b.id,
                 scrollDirection: Axis.vertical,
                 itemBuilder: _getItemBuilder(),
