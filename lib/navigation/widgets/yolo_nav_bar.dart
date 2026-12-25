@@ -1,4 +1,5 @@
 import 'package:clock_app/navigation/types/tab.dart';
+import 'package:clock_app/theme/logic/yolo_paints.dart';
 import 'package:flutter/material.dart' hide Tab;
 
 /// A floating pill the content scrolls under, with one highlight that slides
@@ -38,8 +39,14 @@ class YoloNavBar extends StatelessWidget {
       child: Padding(
         padding: EdgeInsets.fromLTRB(12, 10, 12, 8 + inset),
         child: Material(
-          color: colorScheme.surfaceContainerHigh,
-          borderRadius: radius,
+          color: YoloPaints.dock,
+          shape: RoundedRectangleBorder(
+            borderRadius: radius,
+            side: BorderSide(
+              color: YoloPaints.line(theme.brightness),
+              width: 2,
+            ),
+          ),
           clipBehavior: Clip.antiAlias,
           child: SizedBox(
             height: height,
@@ -57,7 +64,7 @@ class YoloNavBar extends StatelessWidget {
                       padding: const EdgeInsets.all(5),
                       child: DecoratedBox(
                         decoration: BoxDecoration(
-                          color: colorScheme.primaryContainer,
+                          color: Colors.white,
                           borderRadius: radius,
                         ),
                       ),
@@ -78,8 +85,8 @@ class YoloNavBar extends StatelessWidget {
                             child: _NavItem(
                               tab: tabs[i],
                               color: i == selectedIndex
-                                  ? colorScheme.onPrimaryContainer
-                                  : colorScheme.onSurfaceVariant,
+                                  ? YoloPaints.ink
+                                  : Colors.white,
                               style: theme.textTheme.labelSmall,
                             ),
                           ),

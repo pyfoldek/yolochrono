@@ -69,6 +69,7 @@ SettingGroup appearanceSettings = appSettings
       shadowElevation: 0,
       shadowOpacity: 0,
       shadowBlurRadius: 0,
+      borderWidth: 2,
       borderRadius: styleSettings.getSetting("Corner Radius").value,
     );
   }

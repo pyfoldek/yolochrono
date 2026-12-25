@@ -3,12 +3,14 @@ import 'package:flutter/material.dart';
 
 TextTheme textTheme = const TextTheme(
   titleLarge: TextStyle(
-    fontSize: 28,
-    fontVariations: FontVariations.semiBold,
+    fontFamily: 'Unbounded',
+    fontSize: 24,
+    fontVariations: FontVariations.bold,
   ),
   titleMedium: TextStyle(
-    fontSize: 22,
-    fontVariations: FontVariations.semiBold,
+    fontFamily: 'Unbounded',
+    fontSize: 18,
+    fontVariations: FontVariations.bold,
   ),
   titleSmall: TextStyle(
     fontSize: 13,
