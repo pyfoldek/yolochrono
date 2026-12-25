@@ -1,3 +1,4 @@
+import 'package:clock_app/theme/logic/yolo_paints.dart';
 import 'package:clock_app/common/widgets/card_container.dart';
 import 'package:clock_app/settings/types/setting_group.dart';
 import 'package:clock_app/settings/types/setting_item.dart';
@@ -64,7 +65,7 @@ class SettingsHome extends StatelessWidget {
               child: Column(
                 children: [
                   for (final item in section) ...[
-                    if (item != section.first)
+                    if (item != section.first && !YoloPaints.material)
                       Divider(
                         height: 2,
                         thickness: 2,

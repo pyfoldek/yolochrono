@@ -12,18 +12,27 @@ class IconTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final ColorScheme colorScheme = Theme.of(context).colorScheme;
     return Container(
       width: size,
       height: size,
       decoration: BoxDecoration(
-        color: color ?? YoloPaints.of(icon.codePoint),
+        color: color ??
+            (YoloPaints.material
+                ? colorScheme.primaryContainer
+                : YoloPaints.of(icon.codePoint)),
         borderRadius: BorderRadius.circular(size * 0.32),
-        border: Border.all(color: YoloPaints.ink, width: 2),
+        border: YoloPaints.material
+            ? null
+            : Border.all(color: YoloPaints.ink, width: 2),
       ),
       child: Icon(
         icon,
         size: size * 0.54,
-        color: iconColor ?? YoloPaints.ink,
+        color: iconColor ??
+            (YoloPaints.material
+                ? colorScheme.onPrimaryContainer
+                : YoloPaints.ink),
       ),
     );
   }
@@ -52,10 +61,7 @@ class RoundIconButton extends StatelessWidget {
         backgroundColor: colorScheme.surface,
         foregroundColor: colorScheme.onSurface,
         fixedSize: const Size.square(48),
-        side: BorderSide(
-          color: YoloPaints.line(colorScheme.brightness),
-          width: 2,
-        ),
+        side: YoloPaints.side(colorScheme.brightness),
       ),
       icon: Icon(icon, size: 24),
     );

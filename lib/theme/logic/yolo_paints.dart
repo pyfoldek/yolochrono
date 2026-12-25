@@ -7,6 +7,9 @@ import 'package:flutter/material.dart';
 class YoloPaints {
   const YoloPaints._();
 
+  /// The look before neobrutalism: no lines and soft colours.
+  static bool material = false;
+
   static const Color ink = Color(0xFF141414);
 
   /// The bottom bar is black on every wall, its chosen item is white.
@@ -27,6 +30,11 @@ class YoloPaints {
   /// The line around everything.
   static Color line(Brightness brightness) =>
       brightness == Brightness.dark ? const Color(0xFFEDEDED) : ink;
+
+  /// The border of cards and buttons; Material has none.
+  static BorderSide side(Brightness brightness) => material
+      ? BorderSide.none
+      : BorderSide(color: line(brightness), width: 2);
 
   static double _decode(int v) {
     final double s = v / 255;

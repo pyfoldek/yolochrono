@@ -88,14 +88,13 @@ class _FABState extends State<FAB> {
           : null,
       child: Material(
         color: colorScheme.primary,
+        elevation: YoloPaints.material ? 3 : 0,
+        shadowColor: colorScheme.shadow,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(
               min(theme.extension<ThemeStyleExtension>()!.borderRadius,
                   extent * 0.36)),
-          side: BorderSide(
-            color: YoloPaints.line(theme.brightness),
-            width: 2,
-          ),
+          side: YoloPaints.side(theme.brightness),
         ),
         clipBehavior: Clip.antiAlias,
         child: InkWell(

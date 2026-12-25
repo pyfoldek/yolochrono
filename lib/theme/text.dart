@@ -1,6 +1,20 @@
 import 'package:clock_app/theme/font.dart';
 import 'package:flutter/material.dart';
 
+/// Titles of the Material look, without the wide font.
+TextTheme plainTitles(TextTheme base) => base.copyWith(
+      titleLarge: base.titleLarge?.copyWith(
+        fontFamily: 'Rubik',
+        fontSize: 28,
+        fontVariations: FontVariations.semiBold,
+      ),
+      titleMedium: base.titleMedium?.copyWith(
+        fontFamily: 'Rubik',
+        fontSize: 22,
+        fontVariations: FontVariations.semiBold,
+      ),
+    );
+
 TextTheme textTheme = const TextTheme(
   titleLarge: TextStyle(
     fontFamily: 'Unbounded',

@@ -146,10 +146,14 @@ class _AlarmCardState extends State<AlarmCard> {
             timeOfDayIcon.icon,
             size: 52,
             color: widget.alarm.isEnabled
-                ? timeOfDayIcon.color
+                ? YoloPaints.material
+                    ? timeOfDayIcon.color.withOpacity(0.18)
+                    : timeOfDayIcon.color
                 : colorScheme.onSurface.withOpacity(0.06),
             iconColor: widget.alarm.isEnabled
-                ? YoloPaints.ink
+                ? YoloPaints.material
+                    ? timeOfDayIcon.color
+                    : YoloPaints.ink
                 : colorScheme.onSurface.withOpacity(0.5),
           ),
           const SizedBox(width: 14),

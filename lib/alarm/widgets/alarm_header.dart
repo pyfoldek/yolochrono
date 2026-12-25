@@ -45,10 +45,7 @@ class AlarmHeader extends StatelessWidget {
                 : Icon(icon, size: 18, color: colorScheme.onPrimaryContainer),
             label: Text(label),
             onPressed: onPressed,
-            side: BorderSide(
-              color: YoloPaints.line(theme.brightness),
-              width: 2,
-            ),
+            side: YoloPaints.side(theme.brightness),
             shape: const StadiumBorder(),
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
             backgroundColor: icon == null

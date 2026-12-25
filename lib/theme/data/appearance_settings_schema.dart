@@ -155,6 +155,18 @@ SettingGroup appearanceSettingsSchema = SettingGroup(
       (context) => AppLocalizations.of(context)!.styleSettingGroup,
       [
         SwitchSetting(
+          "Material Look",
+          (context) => AppLocalizations.of(context)!.materialLookSetting,
+          false,
+          getDescription: (context) =>
+              AppLocalizations.of(context)!.materialLookSettingDescription,
+          onChange: (context, value) => App.refreshTheme(context),
+          searchTags: ["design", "outline", "neobrutalism", "theme"],
+          enableConditions: [
+            ValueCondition(["Use Material Style"], (value) => value == true)
+          ],
+        ),
+        SwitchSetting(
           "Use Material Style",
           (context) => AppLocalizations.of(context)!.useMaterialStyleSetting,
           true,

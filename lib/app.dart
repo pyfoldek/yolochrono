@@ -1,3 +1,4 @@
+import 'package:clock_app/theme/logic/yolo_paints.dart';
 import 'package:clock_app/theme/logic/yolo_scheme.dart';
 import 'package:awesome_notifications/awesome_notifications.dart';
 import 'package:clock_app/alarm/screens/alarm_notification_screen.dart';
@@ -122,6 +123,7 @@ class _AppState extends State<App> {
   }
 
   AppTheme getAppTheme(ColorScheme? lightDynamic, ColorScheme? darkDynamic) {
+    YoloPaints.material = _styleSettings.getSetting("Material Look").value;
     ThemeData lightTheme = defaultTheme;
     ThemeData darkTheme = defaultTheme;
 

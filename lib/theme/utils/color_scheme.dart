@@ -1,3 +1,5 @@
+import 'package:clock_app/theme/text.dart';
+import 'package:clock_app/theme/logic/yolo_paints.dart';
 import 'dart:math';
 
 import 'package:clock_app/settings/data/settings_schema.dart';
@@ -69,7 +71,7 @@ SettingGroup appearanceSettings = appSettings
       shadowElevation: 0,
       shadowOpacity: 0,
       shadowBlurRadius: 0,
-      borderWidth: 2,
+      borderWidth: YoloPaints.material ? 0 : 2,
       borderRadius: styleSettings.getSetting("Corner Radius").value,
     );
   }
@@ -97,7 +99,10 @@ SettingGroup appearanceSettings = appSettings
     radioTheme: getRadioTheme(colorSchemeData),
     dialogBackgroundColor: colorSchemeData.card,
     bottomSheetTheme: getBottomSheetTheme(colorSchemeData, styleTheme),
-    textTheme: defaultTheme.textTheme.apply(
+    textTheme: (YoloPaints.material
+            ? plainTitles(defaultTheme.textTheme)
+            : defaultTheme.textTheme)
+        .apply(
       bodyColor: colorSchemeData.onBackground,
       displayColor: colorSchemeData.onBackground,
     ),

@@ -39,13 +39,12 @@ class YoloNavBar extends StatelessWidget {
       child: Padding(
         padding: EdgeInsets.fromLTRB(12, 10, 12, 8 + inset),
         child: Material(
-          color: YoloPaints.dock,
+          color: YoloPaints.material
+              ? colorScheme.surfaceContainerHigh
+              : YoloPaints.dock,
           shape: RoundedRectangleBorder(
             borderRadius: radius,
-            side: BorderSide(
-              color: YoloPaints.line(theme.brightness),
-              width: 2,
-            ),
+            side: YoloPaints.side(theme.brightness),
           ),
           clipBehavior: Clip.antiAlias,
           child: SizedBox(
@@ -64,7 +63,9 @@ class YoloNavBar extends StatelessWidget {
                       padding: const EdgeInsets.all(5),
                       child: DecoratedBox(
                         decoration: BoxDecoration(
-                          color: Colors.white,
+                          color: YoloPaints.material
+                              ? colorScheme.primaryContainer
+                              : Colors.white,
                           borderRadius: radius,
                         ),
                       ),
@@ -85,8 +86,12 @@ class YoloNavBar extends StatelessWidget {
                             child: _NavItem(
                               tab: tabs[i],
                               color: i == selectedIndex
-                                  ? YoloPaints.ink
-                                  : Colors.white,
+                                  ? YoloPaints.material
+                                      ? colorScheme.onPrimaryContainer
+                                      : YoloPaints.ink
+                                  : YoloPaints.material
+                                      ? colorScheme.onSurfaceVariant
+                                      : Colors.white,
                               style: theme.textTheme.labelSmall,
                             ),
                           ),
