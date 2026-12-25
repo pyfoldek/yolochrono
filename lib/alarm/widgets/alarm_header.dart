@@ -4,6 +4,7 @@ import 'package:clock_app/common/widgets/card_container.dart';
 import 'package:clock_app/common/widgets/clock_ticker.dart';
 import 'package:clock_app/common/widgets/icon_tile.dart';
 import 'package:clock_app/theme/types/theme_extension.dart';
+import 'package:clock_app/theme/logic/yolo_paints.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
@@ -44,7 +45,10 @@ class AlarmHeader extends StatelessWidget {
                 : Icon(icon, size: 18, color: colorScheme.onPrimaryContainer),
             label: Text(label),
             onPressed: onPressed,
-            side: BorderSide.none,
+            side: BorderSide(
+              color: YoloPaints.line(theme.brightness),
+              width: 2,
+            ),
             shape: const StadiumBorder(),
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
             backgroundColor: icon == null

@@ -63,7 +63,13 @@ class SettingsHome extends StatelessWidget {
             child: CardContainer(
               child: Column(
                 children: [
-                  for (final item in section)
+                  for (final item in section) ...[
+                    if (item != section.first)
+                      Divider(
+                        height: 2,
+                        thickness: 2,
+                        color: theme.colorScheme.outline,
+                      ),
                     if (item is SettingGroup)
                       SettingGroupCard(
                         settingGroup: item,
@@ -72,6 +78,7 @@ class SettingsHome extends StatelessWidget {
                       )
                     else if (item is SettingPageLink)
                       SettingPageLinkCard(setting: item, showAsCard: false),
+                  ],
                 ],
               ),
             ),

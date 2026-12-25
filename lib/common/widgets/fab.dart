@@ -4,6 +4,7 @@ import 'package:clock_app/icons/flux_icons.dart';
 import 'package:clock_app/settings/data/settings_schema.dart';
 import 'package:clock_app/settings/types/setting.dart';
 import 'package:clock_app/theme/types/theme_extension.dart';
+import 'package:clock_app/theme/logic/yolo_paints.dart';
 import 'package:flutter/material.dart';
 
 enum FabPosition { bottomLeft, bottomRight }
@@ -87,11 +88,15 @@ class _FABState extends State<FAB> {
           : null,
       child: Material(
         color: colorScheme.primary,
-        elevation: 3,
-        shadowColor: colorScheme.shadow,
-        borderRadius: BorderRadius.circular(
-            min(theme.extension<ThemeStyleExtension>()!.borderRadius,
-                extent * 0.36)),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(
+              min(theme.extension<ThemeStyleExtension>()!.borderRadius,
+                  extent * 0.36)),
+          side: BorderSide(
+            color: YoloPaints.line(theme.brightness),
+            width: 2,
+          ),
+        ),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           onTap: widget.onPressed,
